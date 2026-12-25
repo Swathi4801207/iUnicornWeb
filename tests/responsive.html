@@ -1,0 +1,52 @@
+<style>body{margin:0}iframe{border:0}pre{white-space:pre-wrap;position:fixed;top:0;background:white}</style><pre>Starting</pre><script>
+(async()=>{
+const errors=[],out=document.querySelector('pre'),flags=new URLSearchParams(location.search)
+const paths=[...new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(),'application/xml').querySelectorAll('loc')].map(x=>new URL(x.textContent).pathname)
+let total=0
+async function run(path,w){
+const f=document.createElement('iframe');f.style='width:'+w+'px;height:790px;position:absolute;left:-3200px';f.src=path;let p=new Promise(r=>f.onload=r);document.body.append(f);await p
+const d=f.contentDocument,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],rect=x=>x.getBoundingClientRect(),check=(c,n)=>{if(!c)errors.push([path,w,n])}
+try{
+ await d.fonts.ready
+ check(d.documentElement.scrollWidth<=w,'overflow '+d.documentElement.scrollWidth)
+ check(rect(q('.bar .btn')).right<=w,'cta')
+ if(w<=880)q('#menu').click()
+ const toggle=q('.navGroup button');toggle.click();let menu=q('#serviceMenu')
+ check(menu.offsetWidth&&rect(menu).left>=0&&rect(menu).right<=w,'menu')
+ toggle.click();q('.bar .btn').click()
+ check(q('#request').open&&q('#request').scrollWidth<=q('#request').clientWidth,'modal')
+ q('#request .actions button:not([hidden])').click();check(all('#request .fieldHint:not(:empty)').length===3,'validation')
+ q('#request .close').click()
+ if(path==='/'){
+  for(const b of all('.slidebar [aria-pressed]')){
+   b.click()
+   check(rect(q('.intro .actions')).bottom<=rect(q('.hero')).bottom+1,'hero')
+   if(!q('.heroDemo').hidden)check(w<=680?rect(q('.heroDemo')).bottom<=rect(q('.intro .tag')).top:rect(q('.heroDemo')).left>=rect(q('.intro p')).right,'demo')
+  }
+  for(const [i,b] of all('.crewButtons button').entries()){
+   b.click()
+   check(q('.face.front')===all('.face')[i]&&!all('.crewNotes>div')[i].hidden,'team switch')
+   q('.crewCopy .btn').click()
+   check(q('#request').open&&q('#request select').value===['UI/UX design','Websites & ecommerce','Digital marketing','Application support'][i],'team enquiry')
+   q('#request .close').click()
+  }
+  check(all('.serviceList a').length===10,'cards')
+  q('.moreServices summary').click()
+  check(d.documentElement.scrollWidth<=w,'more')
+  for(const b of all('.workFilters button')){b.click();check(all('.case.active').length===1,'filter')}
+  for(const a of all('.answer a')){a.click();check(q('#request select').value===a.dataset.type,'route');q('#request .close').click()}
+  for(let node of all('.bar,.intro,.serviceList a,.workFilters,.pilot,.workFoot,.reach,.roadHead,.cols,.proof,.intro .actions,.heroDemo,.contact form,.steps,.deck,.map')){
+  if(node.clientWidth&&node.scrollWidth>node.clientWidth+2)check(false,node.className+' '+(node.scrollWidth-node.clientWidth))}
+ }
+ if(path.includes('service_pages')){check(q('#serviceMenu [aria-current]'),'active');q('.topic .btn').click();check(q('#request select').value===q('h1').textContent,'service');q('#request .close').click()}
+ if(path==='/careers.html')for(let b of all('[data-job]')){b.click();check(q('#apply').open&&q('#apply').scrollWidth<=q('#apply').clientWidth,'apply');q('#apply .close').click()}
+}catch(e){errors.push([path,w,e.message])}
+ f.remove();total++;out.textContent=total+' '+JSON.stringify(errors.slice(0,12))
+}
+let jobs=[]
+for(let path of paths)for(let w of (path==='/'?[320,360,375,390,430,680,681,768,880,881,1024,1280,1440]:[320,390,768,1024,1440]))jobs.push([path,w])
+if(flags.has('home'))jobs=jobs.filter(x=>x[0]==='/')
+while(jobs.length)await Promise.all(jobs.splice(0,4).map(a=>run(...a)))
+out.textContent='Done '+total+' '+errors.length+' '+JSON.stringify(errors.slice(0,20))
+})()
+</script>

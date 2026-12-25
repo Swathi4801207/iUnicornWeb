@@ -1,0 +1,6 @@
+project_id = "iunicorn"
+[functions.iunicorn-enquiry]
+verify_jwt = false
+
+[functions.iunicorn-apply]
+verify_jwt = false

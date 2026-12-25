@@ -1,0 +1,73 @@
+{
+  "framework": null,
+  "buildCommand": "node configure.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/white-label-development",
+      "destination": "/white-label-development.html"
+    },
+    {
+      "source": "/technology-partnership",
+      "destination": "/technology-partnership.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/white-label-development.html",
+      "destination": "/white-label-development",
+      "permanent": true
+    },
+    {
+      "source": "/technology-partnership.html",
+      "destination": "/technology-partnership",
+      "permanent": true
+    }
+  ]
+}

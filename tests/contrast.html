@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>iUnicorn interaction checks</title><pre>Starting</pre><script>
+(async()=>{
+const paths=[...new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(),'application/xml').querySelectorAll('loc')].map(x=>new URL(x.textContent).pathname)
+const out=document.querySelector('pre'),problems=new Set()
+const channels=s=>s.match(/[\d.]+/g).map(Number)
+function luminance(c){return c.slice(0,3).reduce((n,i,k)=>n+[.2126,.7152,.0722][k]*(i<10.32?i/3294.6:((i/255+.055)/1.055)**2.4),0)}
+let pages=0,count=0,images=0
+async function run(path){
+ const f=document.createElement('iframe');f.src=path;f.style='width:1280px;height:900px;position:absolute;left:-2000px';let p=new Promise(r=>f.onload=r);document.body.append(f);await p
+ const d=f.contentDocument,style=e=>f.contentWindow.getComputedStyle(e),all=s=>[...d.querySelectorAll(s)]
+ await d.fonts.ready
+ function duplicate(rules){
+  for(const r of [...rules]){
+   if(r.selectorText&&/:hover|:active|:focus-visible/.test(r.selectorText))r.selectorText=r.selectorText.replace(/:(hover|focus-visible|active)\b/g,'.simulate-$1')
+   else if(r.cssRules)duplicate(r.cssRules)
+  }
+ }
+ for(const sheet of d.styleSheets)duplicate(sheet.cssRules)
+ const noMotion=d.createElement('style')
+ noMotion.textContent='*,*::before,*::after{transition:none!important;animation:none!important}dialog,.navGroup>div,.answer,.case,.phase{display:block!important;visibility:visible!important;opacity:1!important}'
+ d.head.append(noMotion)
+ all('details').forEach(x=>x.open=true)
+ const check=(e,state)=>{
+  if(!e.getClientRects().length||!e.childNodes.length||!Array.from(e.childNodes).some(n=>n.nodeType===3&&n.textContent.trim()))return
+  const s=style(e)
+  if(!s.fontFamily.startsWith('Manrope'))problems.add('font '+e.tagName+' '+s.fontFamily)
+  let bg=[0,0,0],a=1
+  for(let x=e;x&&a>.0001;x=x.parentElement){
+   const st=style(x)
+   if(st.backgroundImage!=='none'){images++;return}
+   const c=channels(st.backgroundColor),alpha=c[3]??1
+   bg=bg.map((v,i)=>v+c[i]*alpha*a);a*=1-alpha
+  }
+  bg=bg.map(v=>v+255*a)
+  const text=channels(s.color),alpha=text[3]??1
+  let l=luminance(text.map((v,i)=>v*alpha+(1-alpha)*bg[i])),b=luminance(bg)
+  const ratio=(Math.max(l,b)+.05)/(Math.min(l,b)+.05)
+  count++
+  if(ratio<((parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.67&&+s.fontWeight>=700))?3:4.5))
+   problems.add([state,e.className||e.tagName,e.textContent.trim().slice(0,27),ratio.toFixed(2)].join(' '))
+ }
+ all('body *:not(script):not(style):not(option)').forEach(e=>check(e,'rest'))
+ const controls=all('a,button,summary')
+ for(const state of ['hover','focus-visible','active']){
+  controls.forEach(e=>e.classList.add('simulate-'+state))
+  for(const e of controls){check(e,state);e.querySelectorAll('*').forEach(x=>check(x,state))}
+  controls.forEach(e=>e.classList.remove('simulate-'+state))
+ }
+ f.remove();pages++;out.textContent=[pages,count,images,problems.size,JSON.stringify([...problems].slice(0,24))].join(' ')
+}
+while(paths.length)await Promise.all(paths.splice(0,3).map(run))
+out.textContent='Done '+out.textContent
+})().catch(e=>document.querySelector('pre').textContent=e.stack)
+</script>
