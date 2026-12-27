@@ -5,6 +5,9 @@ let urls=[...home.querySelectorAll('.case>a')].map(a=>a.href)
 assert.equal(new Set(urls).size,20)
 for(let [i,url] of urls.entries()){
  const w=new JSDOM(read(url),{url:'https://example.org'+url,runScripts:'outside-only'}).window,d=w.document
+ w.scrollTo=()=>{}
+ assert.equal(d.querySelectorAll(".scenario li").length,3)
+ assert.equal(d.querySelectorAll("main img").length,1)
  w.eval(read('routes.js'));w.eval(read('pages.js'))
  assert.equal(d.querySelector('.trail span').textContent,d.querySelector('h1').textContent)
  assert.equal(d.querySelector('.storyNext a:last-child').getAttribute('href'),urls[(i+1)%20])
