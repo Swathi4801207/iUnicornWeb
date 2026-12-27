@@ -58,3 +58,10 @@ main,main .wrap,main .wrap>*{min-width:0}
 main .showcase img{width:100%;height:auto;aspect-ratio:604/418;object-fit:cover}
 @media(max-width:480px){.formPage input,.formPage textarea,.formPage select{font-size:16px;max-width:100%;min-width:0}.formPage .actions{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.deep aside .relatedWork{display:grid;gap:6px;color:#112847;border:1px solid #dae4ee;border-radius:16px;padding:12px;max-width:420px;background:white;line-height:1.45}
+.relatedWork img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:6px}
+.relatedWork small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#aa202d}
+.relatedWork strong{font-size:19px}
+.relatedWork span{font-size:15px}
+.relatedWork:is(:hover,:focus-visible) strong{text-decoration:underline}

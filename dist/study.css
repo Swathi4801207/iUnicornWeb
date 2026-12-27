@@ -11,8 +11,8 @@
 .storyActions{margin-top:20px}
 .storyActions .btn{color:white;background:var(--ink);padding:13px 17px;font-size:14px}
 .storyIntro figure,.storyPreview{position:relative;overflow:hidden;border-radius:20px}
-.storyIntro img{display:block;width:100%;aspect-ratio:1.53;object-fit:cover}
-.study figcaption,.storyPreview>small{position:absolute;bottom:9px;right:12px;background:#061222ba;color:white;font-size:11px;padding:4px 9px;border-radius:12px}
+.storyIntro img{display:block;width:100%;height:auto;object-fit:contain}
+.storyIntro figcaption,.storyPreview>small{position:absolute;bottom:9px;right:12px;background:#061222ba;color:white;font-size:11px;padding:4px 9px;border-radius:12px}
 .storyPair{align-items:stretch;gap:14px}
 .storyPair>div{background:#f2f6fb;border:1px solid #e1e9f4;border-radius:18px;padding:clamp(17px,1.8vw,27px)}
 .storyPair>div:first-child{background:var(--ink);border-color:transparent;color:white}
@@ -28,7 +28,16 @@
 @keyframes studyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .storyIntro>*{animation:studyIn .48s ease-out both}
 .storyIntro figure{animation-delay:.1s}
-.storyIntro img{transition:transform .6s ease}
-.storyIntro figure:hover img{transform:scale(1.035)}
+.storyIntro img{transition:filter .6s ease}
+.storyIntro figure:hover img{filter:brightness(1.04)}
 @supports(animation-timeline:view()){.storyFlow,.storyPair{animation:studyIn linear both;animation-timeline:view();animation-range:entry 0% entry 32%}}
 }
+
+.study .scenario{padding:clamp(16px,2vw,28px);border-radius:20px;background:linear-gradient(125deg,var(--ink),color-mix(in srgb,var(--ink) 75%,var(--glow)));color:white}
+.scenario figcaption{font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.22}
+.scenario small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+.scenario ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:step;display:grid;gap:8px}
+.scenario li{position:relative;display:grid;gap:3px;padding:13px 13px 13px 54px;background:white;border-radius:12px;color:#304460;font-size:14px;line-height:1.5}
+.scenario b{font-size:16px;color:var(--ink)}
+.scenario li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;top:13px;left:12px;border-radius:50%;background:var(--ink);color:white;width:31px;line-height:31px;font-size:12px;text-align:center;font-weight:700}
+.study .storyNext{position:static;inset:auto;box-shadow:none;background:transparent;flex-direction:row;min-width:0;height:auto}.study .storyNext a{max-width:100%;overflow-wrap:anywhere}
