@@ -77,6 +77,7 @@ async function refresh(){
  finally{$('#refresh').disabled=false}
 }
 function select(key,svc=''){
+ window.scrollTo({top:0,left:0,behavior:'instant'})
  $('#country').value=$('#partnership').value='';folder=key;service=svc;page=0;$('#search').value=''
  $('#filter').replaceChildren(new Option('All statuses',''),...(key==='jobs'?stages.jobs:stages.sales).map(s=>new Option(s,s)))
  render()
