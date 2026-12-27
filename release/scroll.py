@@ -23,7 +23,7 @@ with sync_playwright() as pw:
   p.wait_for_function('scrollY>100')
   p.reload();check()
   p.evaluate('scrollTo(0,900)')
-  p.goto(base+'work/jashro.html');check()
+  p.goto(base+'work/claimlens-ai.html');check()
   p.go_back();check()
   print('PASS',w,len(list(Path('.').rglob('*.html'))),'pages, reload, section, back',flush=True)
  b.close()
