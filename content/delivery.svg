@@ -1,0 +1,11 @@
+<svg class="handoffs" aria-hidden="true" viewBox="0 0 388 114" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M44 44H344" stroke="#c8d5e6" stroke-width="3"/>
+ <path class="signal" d="M44 44H344" stroke="#eb343b" stroke-width="3" pathLength="1"/>
+ <g fill="white" stroke="#cfdaea" stroke-width="1.5"><circle cx="44" cy="44" r="34"/><circle cx="194" cy="44" r="34"/><circle cx="344" cy="44" r="34"/></g>
+ <g stroke="#113865" stroke-width="2.2">
+ <path d="M34 30h14l6 6v22H34zM48 30v7h6M39 43h10M39 49h7"/>
+ <path d="M179 32h30v21h-30zM188 58h12M194 53v5M191 38l7 5-7 5z"/>
+ <path d="M344 49V29m-8 8 8-8 8 8m-21 10v10h26V47"/>
+ </g>
+ <g fill="#143258" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="15" font-weight="700" stroke="none"><text x="44" y="104">Brief</text><text x="194" y="104">Demo</text><text x="344" y="104">Launch</text></g>
+</svg>
