@@ -30,19 +30,17 @@
  }
  const path=location.pathname.replace(/\.html$/,'')
  if(document.querySelector('.hero')){
-  const sections=[...document.querySelectorAll('main section[id],main .hero,main .studio')]
-  const alias={challenges:'services',process:'roadmap',studio:'mvp'}
-  let scheduled=false
-  function update(){
-   scheduled=false
-   const s=sections.filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=135).pop()
-   const name=s?.id||(s?.classList.contains('studio')?'studio':'')
-   highlight('/#'+(alias[name]||name))
+  // The selected destination follows navigation, independent of scroll position.
+  function syncDestination(){
+   const hash=location.hash
+   if(hash==='#process')document.querySelector('#process').parentElement.open=true
+   const route=hash==='#process'?'#roadmap':hash
+   highlight('/'+route)
+   if(hash==='#why-choose')nav.querySelector('[aria-controls=partnerMenu]')?.classList.add('chosen')
   }
-  addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true})
-  addEventListener('resize',update);update()
-  const reveal=()=>{if(location.hash==='#process')document.querySelector('#process').parentElement.open=true}
-  reveal();addEventListener('hashchange',reveal)
+  syncDestination()
+  addEventListener('hashchange',syncDestination)
+  addEventListener('pageshow',syncDestination)
  }else highlight(anchors.some(a=>a.getAttribute('href')===path)?path:path.startsWith('/work/')?'/#portfolio':path+'.html')
  if(path==='/start')header.querySelector('.btn').setAttribute('aria-current','page')
  document.querySelectorAll('form').forEach((form,i)=>{

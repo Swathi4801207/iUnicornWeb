@@ -1,0 +1,38 @@
+.leadership{--g:clamp(18px,2.5vw,34px);color:#102945}
+.leadership :is(h1,h2,h3,p,ol,figure){margin:0}
+.leadership :is(h1,h2,h3){letter-spacing:-.04em;line-height:1.13;text-wrap:balance}
+.leadership h1{font-size:clamp(36px,4.3vw,70px);margin:12px 0}
+.leadership h2{font-size:clamp(26px,2.65vw,42px);margin:10px 0 15px}
+.leadership h3{font-size:clamp(20px,1.5vw,25px);margin:10px 0}
+.leadership p{font-size:clamp(15px,1.12vw,18px);line-height:1.6;color:#455972;margin-top:12px}
+.leadership img{display:block;width:100%;height:auto}
+.leadership section{margin-bottom:var(--g);scroll-margin-top:100px}
+.leadership .chief,.teamWide{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:var(--g)}
+.leadership .chief{background:#eef4fb;border-radius:24px;overflow:hidden;padding-left:var(--g)}
+.chief>div{padding-block:var(--g)}
+.chief strong,.leadership small,.chiefLinks a:not(.btn),.journey a{font-weight:700;color:#1357ac}
+.chief .motto{font-size:clamp(23px,2vw,32px);line-height:1.2;letter-spacing:-.035em;font-weight:800;color:#102945;margin-top:24px}
+.chief figure{position:relative}
+.chief figcaption{position:absolute;bottom:12px;left:12px;font-size:12px;color:white;background:#082039df;padding:6px 12px;border-radius:12px}
+.chiefLinks{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:20px;font-size:15px}
+.purpose,.roleGrid,.journey{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.purpose article,.roleGrid article,.journey li{border-radius:18px;border:1px solid #dae5f2;overflow:hidden}
+.purpose article{padding:var(--g)}
+.purpose h2{font-size:clamp(24px,2vw,32px)}
+.purpose article:first-child{background:#102945}
+.purpose article:first-child :is(h2,p,small){color:#fff}
+.leadership small{font-size:14px}
+.leadership .journey{padding:0;list-style:none;grid-template-columns:repeat(6,minmax(0,1fr))}
+.journey li,.roleGrid article div{padding:clamp(16px,1.6vw,24px)}
+.journey li{grid-column:span 2;border-top:4px solid #2664bd;background:#f4f8fd}
+.journey li:nth-child(n+4){grid-column:span 3}
+.journey li:last-child{border-top-color:#e33845}
+.leadership .disclosure{font-size:14px;margin-bottom:18px}
+.roleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roleGrid img{aspect-ratio:1.17;object-fit:cover;object-position:50% 0%}
+.roleGrid h3{margin-top:0}
+.teamWide{margin-top:var(--g);padding-bottom:10px}
+.teamWide img{border-radius:18px}
+@media(max-width:960px){.leadership .chief{grid-template-columns:1.1fr 1fr}.journey li{grid-column:span 3}.journey li:last-child{grid-column:1/-1}.chiefLinks{font-size:14px}}
+@media(max-width:760px){.leadership .chief,.purpose,.teamWide,.roleGrid,.leadership .journey{grid-template-columns:minmax(0,1fr)}.leadership .chief{padding:0;gap:0}.chief>div{display:contents}.chief{grid-template-areas:"tag" "name" "title" "pic"}.chief :is(.tag,h1,strong,p,.chiefLinks){margin-inline:18px}.chief .tag{grid-area:tag;margin-top:18px}.chief h1{grid-area:name}.chief strong{grid-area:title;margin-bottom:16px}.chief figure{grid-area:pic}.chief .chiefLinks{margin-bottom:20px}.journey li:nth-child(n){grid-column:1}.roleGrid img{aspect-ratio:1.35}.teamWide{gap:6px}.leadership .chief img{max-height:540px;object-fit:cover;object-position:50% 20%}}
+@media(prefers-reduced-motion:no-preference){.chief figure{animation:portraitIn .6s ease-out}.roleGrid article,.journey li{transition:transform .25s}.roleGrid article:hover,.journey li:hover{transform:translateY(-3px)}@keyframes portraitIn{from{opacity:.25;transform:translateY(8px)}}}

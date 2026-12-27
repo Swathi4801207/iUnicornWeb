@@ -1,0 +1,1 @@
+{"name":"iunicorn-v16-private-checks","private":true,"scripts":{"test":"cd .. && node release/audit.cjs && node release/studies.cjs && node release/test.mjs && node release/admin.mjs && node release/schema-test.mjs && node release/partnerships.mjs"},"devDependencies":{"@electric-sql/pglite":"0.3.16","jsdom":"26.1.0"}}

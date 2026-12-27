@@ -363,3 +363,9 @@ body form .btn:disabled{opacity:1;background:#415273;color:#fff}
  .serviceStill span:empty{display:none}
 }
 @media(max-width:880px){.serviceStill span{display:none}}
+
+@media (max-width:880px){
+ #links #serviceMenu:not([hidden]){width:100%;grid-template-columns:minmax(0,1fr)}
+}
+.runway:focus-visible{outline:3px solid #1558ce;outline-offset:3px}
+.runway:focus .track{animation-play-state:paused}

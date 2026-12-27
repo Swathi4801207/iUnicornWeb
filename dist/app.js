@@ -9,6 +9,8 @@ let io=new IntersectionObserver(items=>items.forEach(i=>{if(i.isIntersecting){i.
 if(form){
  const service=new URLSearchParams(location.search).get('service')
  if([...form.elements.service.options].some(o=>o.value===service))form.elements.service.value=service
+}
+if($('.hero')){
  const hero=$('.hero'),pics=[...all('.scene')],dots=[...all('.slidebar [aria-pressed]')],pause=$('#pause'),copy=[$('.intro .tag'),$('h1'),$('.intro p')]
  const slides=[copy.map(x=>x.innerHTML),
  ['AI & automation','Spend less time<br>retyping orders.','Let AI read incoming orders and flag missing details for your staff to check.'],
@@ -48,7 +50,7 @@ if(form){
  schedule()
 }
 
-const modal=$('#request'),brief=modal.querySelector('form')
+const brief=$('#request')?.querySelector('form')
 const topics={
  'New project':['Start a project','Business or industry','e.g. Logistics, retail or education','What would you like to build and who will use it?'],
  'Startup MVP':['Plan your MVP','First feature to test','e.g. Booking a home visit','Who are the first users and what do you want to learn from them?'],
@@ -75,7 +77,7 @@ function choose(type){
  brief.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.setCustomValidity('')})
  brief.querySelectorAll('.fieldHint').forEach(el=>el.textContent='')
  const [title,question,hint,details]=topics[type]
- $('#request-title').textContent=title
+ window.setHeading(title)
  brief.elements.service.value=type
  $('.context span').textContent=question+' (optional)'
  brief.elements.focus.placeholder=hint
@@ -85,31 +87,15 @@ function choose(type){
  brief.elements.brief.value=body
  previous=type
 }
-brief.elements.service.onchange=()=>{remember();choose(brief.elements.service.value)}
-document.querySelectorAll('a[href="/#contact"]:not([data-inline])').forEach(link=>{
- link.setAttribute('aria-haspopup','dialog')
- link.onclick=e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!modal.showModal)return
- e.preventDefault()
- if(brief.elements.client.disabled){modal.showModal();return}
- const project=$('.feature:not(.topic) h1')?.textContent
- const related={'GullyPlayer':'Mobile apps','SkillGrid':'Websites & ecommerce','BoxOffice & Digital Wallet':'Mobile apps','ARDO':'Websites & ecommerce','Andhra Pradesh Football Association':'Websites & ecommerce','CYE Technologies':'Websites & ecommerce','Healthcare enquiries':'Mobile apps'}
- const type=link.dataset.type||$('.topic')?.dataset.service||related[project]||campaignForm?.elements.service.value||(link.closest('.hero')&&$('.scene.active')?.dataset.src==='ai.webp'?'AI & machine learning':'New project')
- origin=link.dataset.issue|| (project?'Inspired by '+project:link.closest('#mvp')?$('.tabs [aria-pressed="true"]').textContent:'')
- const section=link.closest('section,header,footer')
- const locationName=section?.id||(section?.matches('header,footer')?section.tagName.toLowerCase():section?.matches('.hero')?'hero':project?'Case study':$('.topic')?'Service page':'Page enquiry')
- clicked={entry:campaignForm?'campaign':'enquiry',section:locationName.slice(0,80),cta:(link.querySelector(matchMedia('(max-width: 400px)').matches?'.shortLabel':'.longLabel')?.textContent||link.innerText||link.textContent||link.getAttribute('aria-label')||'Project enquiry').replace(/[↗→]/g,'').trim().replace(/\s+/g,' ').slice(0,120),initial:type}
+if(brief)brief.elements.service.onchange=()=>{remember();choose(brief.elements.service.value)}
+if(brief){
+ const q=new URLSearchParams(location.search),t=q.get('service')
+ const type=Object.hasOwn(topics,t)?t:'New project'
+ origin=(q.get('context')||'').slice(0,90)
+ clicked={entry:'enquiry',section:q.get('section')||'Website',cta:q.get('cta')||topics[type][0],initial:type}
  $('#source').textContent=origin
  choose(type)
- restart=$('#pause')?.getAttribute('aria-label')==='Pause slideshow'
- if(restart)$('#pause').click()
- modal.showModal()
- modal.scrollTop=0
- }
-})
-modal.querySelector('.close').onclick=()=>modal.close()
-modal.onclose=()=>{remember();if(restart)$('#pause').click()}
-modal.onclick=e=>{if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}}
+}
 const campaignForm=$('#leadForm')
 const params=new URLSearchParams(location.search)
 const utm=['source','medium','campaign','content'].map(k=>{
@@ -126,16 +112,16 @@ all('form:not(#candidate)').forEach(f=>{
  let last='',id='',busy=false
  f.elements.email.maxLength=254
  if(endpoint){
-  send.hidden=false;draft.hidden=true
-  f.querySelector('.notice').innerHTML='Both options save your enquiry with iUnicorn. WhatsApp then opens a draft. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>'
+  send.hidden=false;draft.hidden=false;draft.textContent='Use email'
+  f.querySelector('.notice').innerHTML='Your enquiry is saved first. Review any email or WhatsApp draft before sending. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a>'
  }
  f.oninput=()=>{if(!busy){status.textContent='';status.classList.remove('confirmed')}}
  f.onsubmit=async e=>{
   e.preventDefault()
   if(busy)return
-  const d=Object.fromEntries(new FormData(f)),chat=e.submitter?.value==='chat'
-  const data={name:d.client.trim(),email:d.email.trim(),service:d.service,focus:d.phone?.trim()?'Phone: '+d.phone.trim():d.focus||'',timeline:d.timeline||'',details:d.brief.trim(),page:location.pathname,form:f===brief?'modal':'inline',context:(f===campaignForm?'Ads | '+(utm||'direct'):[utm,f===brief?origin:''].filter(Boolean).join(' | ')).slice(0,130),channel:chat?'whatsapp':'website'}
-  if(f===form)data.focus=[data.focus,d.company?.trim()?'Company: '+d.company.trim():'',d.budget?'Budget: '+d.budget:''].filter(Boolean).join(' | ')
+  const d=Object.fromEntries(new FormData(f)),chat=e.submitter?.value==='chat',emailDraft=e.submitter?.value==='draft'
+  const data={phone:d.phone,company:d.company,budget:d.budget,name:d.client.trim(),email:d.email.trim(),service:d.service,focus:d.focus||'',timeline:d.timeline||'',details:d.brief.trim(),page:window.sourcePath||location.pathname,form:f===brief?'modal':'inline',context:(f===campaignForm?'Ads | '+(utm||'direct'):[utm,f===brief?origin:''].filter(Boolean).join(' | ')).slice(0,130),channel:chat?'whatsapp':emailDraft?'email':'website'}
+  if(data.phone && !/^[+0-9 ().-]{7,25}$/.test(data.phone)){status.textContent='Check your phone number.';return}
   Object.assign(data,f===brief?clicked:{entry:f===campaignForm?'campaign':'contact',section:f===campaignForm?'ads':'contact',cta:f===campaignForm?'Get a project estimate':'Contact Us',initial:f===campaignForm?(params.get('service')||'New project').slice(0,80):'Contact Us'})
   data.submit_label=(e.submitter?.textContent||'Send enquiry').trim().slice(0,60)
   data.campaign=utm
@@ -157,15 +143,17 @@ all('form:not(#candidate)').forEach(f=>{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id}),signal:AbortSignal.timeout(14000)})
    if(response.status===429){status.textContent='Too many enquiries. Please wait ten minutes or email hr@iunicornsolutions.com.';return}
    if(!response.ok||(await response.json()).saved!==true)throw Error()
-   status.textContent='Thank you. Your enquiry has been received.'
    if(f===brief)drafts.delete(origin+'|'+data.service)
    f.reset()
-   if(f===brief)choose(data.service)
+   if(f===brief){choose(data.service);window.setHeading(topics[data.service][0])}
    if(f===campaignForm)f.elements.service.value=data.service
-   status.textContent="Thank you. Your enquiry has been received. We’ll use the email you provided to follow up."
+   status.textContent='Thank you. Your enquiry has been received.'
    status.classList.add("confirmed")
    if(status.scrollIntoView)status.scrollIntoView({block:"nearest"})
-   if(chat)location.href=wa
+   if(chat||emailDraft){
+    const link=document.createElement('a');link.href=chat?wa:'mailto:hr@iunicornsolutions.com?subject='+encodeURIComponent(data.service)+'&body='+msg;link.textContent=chat?'Open WhatsApp draft':'Open email draft'
+    status.append(' ',link);location.assign(link.href)
+   }
   }catch{status.textContent='We could not confirm receipt. Retry or email hr@iunicornsolutions.com.'}
   finally{busy=false;fields.forEach(el=>el.disabled=false)}
  }
@@ -186,7 +174,7 @@ if($('.studio')){
  function update(){
   clearTimeout(timer)
   panel.classList.toggle('running',running&&inView)
-  control(playing,running,'booking demo')
+  control(playing,running,'booking workflow')
   steps.forEach((button,i)=>button.setAttribute('aria-pressed',i===stage))
   for(const selector of ['.sample','.captions p'])all(selector).forEach((el,i)=>el.hidden=i!==stage)
   if(running&&inView&&!document.hidden)timer=setTimeout(()=>{stage=(stage+1)%steps.length;update()},6500)
