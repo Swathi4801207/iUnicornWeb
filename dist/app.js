@@ -10,46 +10,6 @@ if(form){
  const service=new URLSearchParams(location.search).get('service')
  if([...form.elements.service.options].some(o=>o.value===service))form.elements.service.value=service
 }
-if($('.hero')){
- const hero=$('.hero'),pics=[...all('.scene')],dots=[...all('.slidebar [aria-pressed]')],pause=$('#pause'),copy=[$('.intro .tag'),$('h1'),$('.intro p')]
- const slides=[copy.map(x=>x.innerHTML),
- ['AI & automation','Spend less time<br>retyping orders.','Let AI read incoming orders and flag missing details for your staff to check.'],
- ['Technology & cloud','Keep your app<br>running smoothly.','Connect apps, data and cloud services with reliable APIs and automated deployments.'],
- ['Your development team','See progress<br>before launch.','Work directly with designers and engineers who show you progress and stay involved after launch.']]
- let current=0,timer,playing=false,visible=true
- function schedule(){
- clearTimeout(timer)
- pause.textContent=playing?'Ⅱ':'▶'
- pause.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')
- hero.classList.toggle('paused',!playing)
- if(playing&&visible&&!document.hidden)timer=setTimeout(()=>show((current+1)%4),7500)
- }
- motionOff.addEventListener?.('change',()=>{if(motionOff.matches){playing=false;schedule()}})
- function show(i,manual=false){
- if(manual)playing=false
- const pic=pics[i]
- if(!pic.src)pic.src=pic.dataset.src
- current=i
- $('.heroDemo').hidden=i!==1&&i!==2
- $('.orderView').hidden=i!==1
- $('.releaseView').hidden=i!==2
- hero.classList.toggle('orderDemo',i===1||i===2)
- pics.forEach((p,j)=>{p.classList.toggle('active',i===j);dots[j].setAttribute('aria-pressed',i===j)})
- copy.forEach((x,j)=>{x.innerHTML=slides[i][j];if(!motionOff.matches)x.animate(j===1?[{clipPath:'inset(0 0 84% 0)',transform:'translateY(6px)'},{clipPath:'inset(0 0 -6% 0)',transform:'none'}]:[{opacity:.55},{opacity:1}],{duration:390,easing:'ease-out'})})
- schedule()
- }
- dots.forEach((b,i)=>b.onclick=()=>show(i,true))
- pause.onclick=()=>{playing=!playing;schedule()}
- $('.slidebar').hidden=false
- let start
- hero.ontouchstart=e=>start=e.touches[0]
- hero.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*1.5)show((current+(dx<0?1:3))%4,true)}
-
- document.addEventListener('visibilitychange',schedule)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(hero)
- schedule()
-}
-
 const brief=$('#request')?.querySelector('form')
 const topics={
  'New project':['Start a project','Business or industry','e.g. Logistics, retail or education','What would you like to build and who will use it?'],
@@ -107,7 +67,7 @@ if(campaignForm){
  if([...campaignForm.elements.service.options].some(o=>o.value===service))campaignForm.elements.service.value=service
 }
 const endpoint=window.enquiryEndpoint
-all('form:not(#candidate)').forEach(f=>{
+all('form:not(#candidate):not(#ideaCall)').forEach(f=>{
  const status=f.querySelector('.feedback'),send=f.querySelector('.send'),draft=f.querySelector('.draft')
  let last='',id='',busy=false
  f.elements.email.maxLength=254
@@ -130,7 +90,7 @@ all('form:not(#candidate)').forEach(f=>{
   const wa='https://wa.me/919063516497?text='+msg
   if(!endpoint){
    if(chat)window.open(wa,'_blank','noopener')
-   else location.href='mailto:hr@iunicornsolutions.com?subject='+encodeURIComponent(d.service)+'&body='+msg
+   else location.href='mailto:hello@iunicornsolutions.com?subject='+encodeURIComponent(d.service)+'&body='+msg
    return
   }
   const serial=JSON.stringify(data)
@@ -141,53 +101,29 @@ all('form:not(#candidate)').forEach(f=>{
   status.textContent='Saving your enquiry…'
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,id}),signal:AbortSignal.timeout(14000)})
-   if(response.status===429){status.textContent='Too many enquiries. Please wait ten minutes or email hr@iunicornsolutions.com.';return}
+   if(response.status===429){status.textContent='Too many enquiries. Please wait ten minutes or email hello@iunicornsolutions.com.';return}
    if(!response.ok||(await response.json()).saved!==true)throw Error()
    if(f===brief)drafts.delete(origin+'|'+data.service)
-   f.reset()
+   window.iuEvent?.('generate_lead','project');f.reset()
    if(f===brief){choose(data.service);window.setHeading(topics[data.service][0])}
    if(f===campaignForm)f.elements.service.value=data.service
    status.textContent='Thank you. Your enquiry has been received.'
    status.classList.add("confirmed")
    if(status.scrollIntoView)status.scrollIntoView({block:"nearest"})
    if(chat||emailDraft){
-    const link=document.createElement('a');link.href=chat?wa:'mailto:hr@iunicornsolutions.com?subject='+encodeURIComponent(data.service)+'&body='+msg;link.textContent=chat?'Open WhatsApp draft':'Open email draft'
+    const link=document.createElement('a');link.href=chat?wa:'mailto:hello@iunicornsolutions.com?subject='+encodeURIComponent(data.service)+'&body='+msg;link.textContent=chat?'Open WhatsApp draft':'Open email draft'
     status.append(' ',link);location.assign(link.href)
    }
-  }catch{status.textContent='We could not confirm receipt. Retry or email hr@iunicornsolutions.com.'}
+  }catch{status.textContent='We could not confirm receipt. Retry or email hello@iunicornsolutions.com.'}
   finally{busy=false;fields.forEach(el=>el.disabled=false)}
  }
 })
 
-if($('.studio')){
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const tech=$('.tech'),panel=$('.labDemo'),steps=[...all('.stages button')]
- const scrolling=$('.tech .motion'),playing=$('.labDemo .motion')
- function control(button,active,label){
-  button.hidden=false
-  button.textContent=active?'Ⅱ':'▶'
-  button.setAttribute('aria-label',(active?'Pause ':'Play ')+label)
- }
- scrolling.onclick=()=>control(scrolling,!tech.classList.toggle('still'),'technology logos')
- control(scrolling,true,'technology logos')
- let stage=0,running=!reduce.matches,inView=false,timer
- function update(){
-  clearTimeout(timer)
-  panel.classList.toggle('running',running&&inView)
-  control(playing,running,'booking workflow')
-  steps.forEach((button,i)=>button.setAttribute('aria-pressed',i===stage))
-  for(const selector of ['.sample','.captions p'])all(selector).forEach((el,i)=>el.hidden=i!==stage)
-  if(running&&inView&&!document.hidden)timer=setTimeout(()=>{stage=(stage+1)%steps.length;update()},6500)
- }
- playing.onclick=()=>{running=!running;update()}
- steps.forEach((button,i)=>button.onclick=()=>{stage=i;running=false;update()})
- document.addEventListener('visibilitychange',update)
- reduce.addEventListener?.('change',()=>{if(reduce.matches){running=false;update()}})
- new IntersectionObserver(([e])=>{inView=e.isIntersecting;update()},{threshold:0.2}).observe(panel)
- update()
+if($('.tech .motion')){
+ const toggle=$('.tech .motion')
+ toggle.hidden=motionOff.matches
+ toggle.onclick=()=>{const still=$('.tech').classList.toggle('still');toggle.textContent=still?'▶':'Ⅱ';toggle.setAttribute('aria-label',(still?'Play':'Pause')+' technology logos')}
 }
-
-// Keep floating chat away from forms, controls and the duplicate footer contact.
 const floating=$('.waFloat')
 if(floating){
  const blockers=all('main form,main .btn,.waLink,main .motion,main summary,main .stages,main .tabs,main .workFoot,main .pathway,main .caseCta,main .workFilters,main button,main .serviceList a,main .reach,main .proof,main .next,main select,main .grid a,main .issues,main .film,main .crew,main .pinned,main .behind summary,main .deep,main .policy,main .map,main .outputs,main .directory,main .heroDemo,footer')
@@ -337,3 +273,29 @@ if($('.deck')){
   root.classList.add('interactive')
  }
 }
+
+;(()=>{
+ const demo=document.querySelector('.iuDemo')
+ if(!demo)return
+ const deck=demo.querySelector('.iuDeck'),steps=[...demo.querySelectorAll('button')]
+ steps.forEach(step=>step.addEventListener('click',()=>{
+  for(const item of steps){
+   item.setAttribute('aria-pressed',String(item===step))
+   document.getElementById(item.getAttribute('aria-controls')).hidden=item!==step
+  }
+ }))
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const timers=[1,2].map(i=>setTimeout(()=>steps[i].click(),2600*i))
+  const stop=()=>timers.forEach(clearTimeout)
+  for(const ev of ['pointerdown','keydown','focusin'])demo.addEventListener(ev,stop,{once:true})
+  demo.addEventListener('click',e=>{if(e.isTrusted)stop()})
+ }
+ const tilt=matchMedia('(min-width:881px) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
+ demo.addEventListener('pointermove',e=>{
+  if(!tilt.matches)return
+  const r=demo.getBoundingClientRect()
+  deck.style.setProperty('--iuX',(0.5-(e.clientY-r.top)/r.height)*7+'deg')
+  deck.style.setProperty('--iuY',((e.clientX-r.left)/r.width-.5)*10+'deg')
+ })
+ demo.addEventListener('pointerleave',()=>{deck.style.removeProperty('--iuX');deck.style.removeProperty('--iuY')})
+})()

@@ -64,6 +64,14 @@
     {
       "source": "/technology-partnership",
       "destination": "/technology-partnership.html"
+    },
+    {
+      "source": "/mvp-development",
+      "destination": "/mvp-development.html"
+    },
+    {
+      "source": "/mvp-cost-india",
+      "destination": "/mvp-cost-india.html"
     }
   ],
   "redirects": [
