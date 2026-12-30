@@ -29,11 +29,11 @@
   }
  }
  const path=location.pathname.replace(/\.html$/,'')
- if(document.querySelector('.hero')){
+ if(document.querySelector('.orderHero')){
   // The selected destination follows navigation, independent of scroll position.
   function syncDestination(){
    const hash=location.hash
-   if(hash==='#process')document.querySelector('#process').parentElement.open=true
+   
    const route=hash==='#process'?'#roadmap':hash
    highlight('/'+route)
    if(hash==='#why-choose')nav.querySelector('[aria-controls=partnerMenu]')?.classList.add('chosen')

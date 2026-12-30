@@ -112,7 +112,7 @@ function field(k,kind){
    status.focus();return
   }
   const data={kind,business:b,name:get('name'),email:get('email'),service:types[kind][0],details:b.message||b.services,focus:'',timeline:b.timeline||'',page:window.sourcePath,form:'modal',channel:'website',context:title,section:params.get('section')||'Partnerships',cta:title,initial:types[kind][0],submit_label:'Send request',campaign:b.utm_campaign||''}
-  if(!window.enquiryEndpoint){status.textContent='This form is temporarily unavailable. Please email hr@iunicornsolutions.com.';status.focus();return}
+  if(!window.enquiryEndpoint){status.textContent='This form is temporarily unavailable. Please email hello@iunicornsolutions.com.';status.focus();return}
   const key=JSON.stringify(data)
   if(key!==last){id=crypto.randomUUID();last=key}
   busy=true;status.textContent='Sending…'
@@ -122,11 +122,11 @@ function field(k,kind){
    if(r.status===429){status.textContent='Too many requests. Please wait ten minutes and retry.';return}
    const receipt=await r.json()
    if(r.status!==201||receipt.saved!==true||receipt.storedKind!==kind)throw Error()
-   body.replaceChildren();box.querySelector('#businessIntro').textContent='Request received.'
+   window.iuEvent?.('generate_lead','partnership');body.replaceChildren();box.querySelector('#businessIntro').textContent='Request received.'
    status.textContent=texts[kind][1]
    const links=document.createElement('div');links.className='actions'
    const msg=encodeURIComponent(['Hello iUnicorn,',title,b.company,b.message||b.services,data.name].join('\n'))
-   for(const [label,url] of [['Open email draft','mailto:hr@iunicornsolutions.com?subject='+encodeURIComponent(title)+'&body='+msg],['Open WhatsApp draft','https://wa.me/919063516497?text='+msg]]){
+   for(const [label,url] of [['Open email draft','mailto:hello@iunicornsolutions.com?subject='+encodeURIComponent(title)+'&body='+msg],['Open WhatsApp draft','https://wa.me/919063516497?text='+msg]]){
     const a=document.createElement('a');a.href=url;a.textContent=label;a.className='btn';links.append(a)
    }
    box.append(links);window.scrollTo(0,0)

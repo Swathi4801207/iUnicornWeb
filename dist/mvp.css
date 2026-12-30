@@ -1,0 +1,54 @@
+.mv{color:#102e55;overflow-wrap:anywhere}
+.mv section{padding-block:clamp(36px,5vw,76px);scroll-margin-top:88px}
+.mv .wash{background:linear-gradient(115deg,#f4f9ff,#e7f1ff)}
+.mv .duo,.mv .mc,.mv .found{display:grid;align-items:center;grid-template-columns:1.2fr 1fr;gap:clamp(22px,5vw,80px)}
+.mv h1,.mv h2,.mv h3{color:inherit;text-wrap:balance;line-height:1.12;letter-spacing:-.04em;margin:14px 0}
+.mv h1{font-size:clamp(34px,3.8vw,64px)}
+.mv h2{font-size:clamp(29px,3vw,48px)}
+.mv h3{font-size:clamp(21px,1.8vw,28px)}
+.mv p{font-size:clamp(16px,1.2vw,19px);line-height:1.6;color:#405572;max-width:76ch;margin:12px 0}
+.mv .fine{font-size:14px;margin-top:18px}
+.mv a:not(.btn){color:#104d99;font-weight:700}
+.mv a:hover{text-decoration:underline}
+.mv .btn{white-space:normal;text-align:center}
+.mv small{font-size:13px;font-weight:800;color:#a42a38;letter-spacing:.03em}
+.mv .blue,.mv form,.mv article,.mv .ticket{padding:clamp(20px,2.4vw,38px);border-radius:22px;background:#fff;border:1px solid #d5e1ef}
+.mv .blue{background:radial-gradient(circle at top right,#225b9d,#0b2952 72%);color:white;box-shadow:0 16px 36px #1430541c}
+.mv .blue>p,.mv .blue>small{color:#dbeaff}
+.mv .blue>a{color:white;text-decoration:underline;text-underline-offset:5px}
+.mv .ticket{color:#123764;margin:24px 0;border:0;transform:rotate(-2deg)}
+.mv .slots{display:flex;gap:7px;margin:18px 0}
+.mv .slots>*{border-radius:8px;padding:10px 0;flex:1;text-align:center;background:#edf4fc;font-size:15px}
+.mv .slots b{background:#c52d40;color:white}
+.mv .mc{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:16px;margin:28px 0 12px}
+.mv .journey4{grid-template-columns:repeat(4,1fr);perspective:1100px}
+.mv article{padding:24px}
+.mv article p{font-size:16px}
+.mv article a{display:block;margin-top:14px}
+.mv .prices article:nth-child(2){border:2px solid #1d518b;box-shadow:0 6px 0 #183f78}
+.mv #estimate .duo{grid-template-columns:1fr 1.2fr;margin-top:26px}
+.mv label{display:block;font-weight:700;font-size:16px;margin:0 0 15px;color:#123764}
+.mv input,.mv textarea,.mv select{display:block;width:100%;padding:12px 14px;margin-top:6px;font-weight:400;line-height:1.4;font-family:inherit;font-size:16px;border-radius:10px;background:#fbfdff;color:#183555;border:1px solid #a5b8cf;min-height:46px}
+.mv #scope div{padding:14px 16px;border-radius:12px;background:#fff;color:#193a65;margin:12px 0;font-size:16px}
+.mv #scope b{display:block;font-size:13px;color:#b1283b;margin-bottom:5px}
+.mv .found{margin-top:40px;grid-template-columns:minmax(160px,24%) 1fr;gap:26px}
+.mv .found img{width:100%;border-radius:18px}
+.mv details{border-bottom:1px solid #c9d7e9;padding:15px 0}
+.mv summary{font-size:18px;font-weight:700;cursor:pointer}
+.mv details[open] summary{margin-bottom:14px}
+.mv .guide{max-width:800px}
+.mv .guide h2{margin-top:36px}
+@media(max-width:1000px){.mv .journey4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.mv .duo,.mv .mc,.mv #estimate .duo,.mv .found{grid-template-columns:minmax(0,1fr)}.mv .found img{max-width:260px}.mv .btn{font-size:15px;padding-inline:13px}}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+.mv .arrive article,.mv #scope div{animation:mvCard .55s ease-out backwards}
+.mv .arrive article:nth-child(2),.mv #scope div+div{animation-delay:.14s}
+.mv .arrive article:nth-child(3){animation-delay:.28s}
+.mv .arrive article:nth-child(4){animation-delay:.42s}
+@keyframes mvCard{from{opacity:0;transform:perspective(700px) translateZ(-70px) rotateX(-9deg) translateY(20px)}}}
+.mv .mvFilm{margin:0;min-width:0;background:#0e305f;border-radius:19px;overflow:hidden;box-shadow:0 16px 42px #14305424;border:1px solid #cddced}
+.mvFilm video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:white}
+.mv .mvFilm figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:14px 18px;color:white;font-size:14px;font-weight:600}
+.mv .mvFilm a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:801px){.mv section:first-of-type .duo{grid-template-columns:1fr 1.1fr;gap:4%}}
+@media(max-width:480px){.mv .mvFilm figcaption{font-size:12px;padding:12px}}
