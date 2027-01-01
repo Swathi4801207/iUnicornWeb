@@ -72,6 +72,50 @@
     {
       "source": "/mvp-cost-india",
       "destination": "/mvp-cost-india.html"
+    },
+    {
+      "source": "/software-cost-estimator",
+      "destination": "/software-cost-estimator.html"
+    },
+    {
+      "source": "/custom-erp-crm-development",
+      "destination": "/custom-erp-crm-development.html"
+    },
+    {
+      "source": "/white-label-software-development-india",
+      "destination": "/white-label-software-development-india.html"
+    },
+    {
+      "source": "/mobile-app-development-company",
+      "destination": "/mobile-app-development-company.html"
+    },
+    {
+      "source": "/dynamic-website-development",
+      "destination": "/dynamic-website-development.html"
+    },
+    {
+      "source": "/erp-vs-off-the-shelf",
+      "destination": "/erp-vs-off-the-shelf.html"
+    },
+    {
+      "source": "/prototype-vs-mvp",
+      "destination": "/prototype-vs-mvp.html"
+    },
+    {
+      "source": "/react-native-vs-native",
+      "destination": "/react-native-vs-native.html"
+    },
+    {
+      "source": "/ssr-vs-spa",
+      "destination": "/ssr-vs-spa.html"
+    },
+    {
+      "source": "/agency-pilot-vs-retainer",
+      "destination": "/agency-pilot-vs-retainer.html"
+    },
+    {
+      "source": "/spreadsheet-to-crm",
+      "destination": "/spreadsheet-to-crm.html"
     }
   ],
   "redirects": [
@@ -113,6 +157,81 @@
     {
       "source": "/work/skillgrid.html",
       "destination": "/#portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/mvp-development.html",
+      "destination": "/mvp-development",
+      "permanent": true
+    },
+    {
+      "source": "/mvp-cost-india.html",
+      "destination": "/mvp-cost-india",
+      "permanent": true
+    },
+    {
+      "source": "/software-cost-estimator.html",
+      "destination": "/software-cost-estimator",
+      "permanent": true
+    },
+    {
+      "source": "/custom-erp-crm-development.html",
+      "destination": "/custom-erp-crm-development",
+      "permanent": true
+    },
+    {
+      "source": "/white-label-software-development-india.html",
+      "destination": "/white-label-software-development-india",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-app-development-company.html",
+      "destination": "/mobile-app-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/dynamic-website-development.html",
+      "destination": "/dynamic-website-development",
+      "permanent": true
+    },
+    {
+      "source": "/erp-vs-off-the-shelf.html",
+      "destination": "/erp-vs-off-the-shelf",
+      "permanent": true
+    },
+    {
+      "source": "/prototype-vs-mvp.html",
+      "destination": "/prototype-vs-mvp",
+      "permanent": true
+    },
+    {
+      "source": "/react-native-vs-native.html",
+      "destination": "/react-native-vs-native",
+      "permanent": true
+    },
+    {
+      "source": "/ssr-vs-spa.html",
+      "destination": "/ssr-vs-spa",
+      "permanent": true
+    },
+    {
+      "source": "/agency-pilot-vs-retainer.html",
+      "destination": "/agency-pilot-vs-retainer",
+      "permanent": true
+    },
+    {
+      "source": "/spreadsheet-to-crm.html",
+      "destination": "/spreadsheet-to-crm",
+      "permanent": true
+    },
+    {
+      "source": "/mvp-development-hyderabad",
+      "destination": "/mvp-development",
+      "permanent": true
+    },
+    {
+      "source": "/mvp-development-hyderabad.html",
+      "destination": "/mvp-development",
       "permanent": true
     }
   ]

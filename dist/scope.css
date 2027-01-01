@@ -1,0 +1,56 @@
+.routes,.stepsNav,.chips,#currency,.salesBar:not([hidden]){display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.routes{margin-block:24px}
+.routes a,#book,.stepsNav button:not(.btn),#kit button{border:1px solid #c5d6eb;padding:12px 15px;border-radius:12px;color:#103966;background:white;font-weight:700;font-size:15px}
+.buyer{padding-block:44px}.buyer p{max-width:78ch;margin:18px 0}
+#planner{padding-top:22px;scroll-margin-top:90px}
+#planner h1{font-size:clamp(30px,3.2vw,54px)}
+.planGrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:26px}
+.pane{border:1px solid #dce6f1;background:#fff;box-shadow:0 12px 40px #0b35550c;padding:clamp(15px,2vw,32px);border-radius:20px;margin-bottom:16px}
+#planner h2{font-size:clamp(23px,2vw,32px);outline:none}
+#planner progress{width:100%;height:9px;accent-color:#cb283c;display:block;margin:10px 0 24px}
+#counter{color:#ae2235;font-size:14px}
+#planner .blue{position:sticky;top:98px;padding:24px;max-height:calc(100vh - 116px);overflow:auto}
+#planner .blue p,#planner .blue small{color:#dfebfd;font-size:14px}
+#planner details,#planner summary{font-size:15px;line-height:1.7}
+#planner button,.inspector button{cursor:pointer;font-family:inherit}
+#currency button,.chips button{background:#ffffff12;color:white;border:1px solid #ffffff50;padding:8px 12px;border-radius:16px;font-size:14px}
+#currency{margin-bottom:20px}
+#currency [aria-pressed=true]{background:white;color:#163765;font-weight:800}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tiles button{display:flex;align-items:center;gap:13px;min-height:90px;background:#f9fbff;border:1px solid #ccdcee;border-radius:14px;text-align:left;font-size:17px;font-weight:700;color:#123568;padding:16px;transition:transform .2s}
+.tiles i{background:#e3edfb;color:#194982;font:24px/38px sans-serif;min-width:38px;border-radius:12px;text-align:center}
+.tiles button:not([aria-pressed=true]):not([data-group="0"]) i{color:transparent}
+.tiles button[aria-pressed=true],.tiles button:hover{border-color:#184f98;background:#ebf4ff;transform:translateY(-2px)}
+.tiles [aria-pressed=true] i{background:#174886;color:white}
+#planner .tiles small{font-size:14px;display:block;font-weight:400;color:#425a78;margin-top:4px}
+.stepsNav{margin-top:22px;justify-content:space-between}
+#planner button:disabled{opacity:.45;cursor:default}
+#planner li{margin:12px 0;line-height:1.55}
+#scopeForm{border:0;padding:8px 0}
+#book{margin-top:10px}
+#dock{display:none}
+.inspector{position:fixed;inset:0 0 0 auto;margin:0;border:0;padding:36px 26px;width:min(100%,460px);height:100dvh;max-height:none;max-width:none;color:#0c2b53}
+.inspector::backdrop{background:#071c3a88}
+.inspector small,.inspector a{display:block;margin:20px 0;font-weight:700}
+.inspector button{float:right;padding:10px;border:0;border-radius:8px}
+.inspector h2{clear:both;font-size:32px}
+.inspector p,.inspector li{line-height:1.55;margin:10px 0;color:#415776}
+.inspector ol{background:#edf5ff;padding:12px 36px;border-radius:16px}
+.inspector h3{margin-top:20px}
+.nodes{width:100%;display:block;max-width:570px}
+.salesBar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:49;box-shadow:0 6px 25px #04183944;border-radius:25px;padding:10px 16px;background:#103568;white-space:nowrap}
+.salesBar a{font-size:14px;color:white;font-weight:700}.salesBar a+a{border-left:1px solid #ffffff60;padding-left:10px}
+.scrollLine{position:fixed;z-index:999;inset:0 0 auto;height:3px;background:#d63843;transform:scaleX(0);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){.inspector[open]{animation:drawer .3s ease-out}.nodes g,#live h2{animation:revealNode .35s ease-out backwards}@keyframes drawer{from{transform:translateX(100%)}}@keyframes revealNode{from{opacity:.25}to{opacity:1}}}
+@media(max-width:840px){.planGrid{grid-template-columns:minmax(0,1fr);gap:5px}#planner .blue{position:static;max-height:none}#dock{position:fixed;display:block;bottom:0;left:0;right:0;padding:12px 6px calc(12px + env(safe-area-inset-bottom));background:#0e2c54;color:white;font-size:14px;text-align:center;z-index:60}body:has(#planner){padding-bottom:58px}body:has(#planner) .waFloat{bottom:62px}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr);gap:8px}.tiles button{min-height:62px;padding:10px;font-size:16px}#planner .tiles small{font-size:13px}.salesBar{left:9px;transform:none;padding:10px}.salesBar a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.tiles button{transition:none;transform:none!important}}
+@media print{header,footer,.waFloat,.trail,#capture,#dock,.stepsNav,#currency,#counter,#track,.salesBar{display:none!important}.planGrid{display:block}#planner .blue{position:static;max-height:none;overflow:visible;background:white;box-shadow:none}#planner .blue *{color:black!important}#kit{break-before:page}}
+@media(max-width:480px){.salesBar:not([hidden]){max-width:calc(100vw - 82px);padding:9px;gap:6px}.salesBar a{font-size:11px}.salesBar a+a{padding-left:6px}}
+@media print{#live details>*{display:block!important}.chips button{border:1px solid #999}}
+.mv .estimateNote{padding:13px 15px;margin:16px 0;background:#eff5fd;border-left:3px solid #224b80;border-radius:6px;font-size:14px;line-height:1.55}
+.mv .estimateNote strong{color:#133967}
+#planner .tiles button:disabled{opacity:1;background:#edf5ff;transform:none}
+
+.serviceFaq{padding-block:32px}.serviceFaq summary{cursor:pointer;font-weight:700;padding:14px 0}.serviceFaq details{border-bottom:1px solid #ccdaed}
+@media(prefers-reduced-motion:reduce){html,body,*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scrollLine,.salesBar{display:none!important}}

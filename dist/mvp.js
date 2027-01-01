@@ -13,7 +13,7 @@
  function calc(changed){
   const [a,b,c,d]=qs.map(q=>q.selectedIndex)
   const low=75000+[0,15000,10000,0][a]+[0,30000,60000][b]+[0,15000,35000][c]+[0,15000,35000][d]
-  const range=[low,low*1.4].map(n=>'₹'+Math.round(n).toLocaleString('en-IN')).join(' – ')
+  const range=[low,low*1.4].map(n=>'₹'+(Math.round(n*.35/500)*500).toLocaleString('en-IN')).join(' – ')
   document.querySelector('#range').textContent=range
   document.querySelector('#scope').innerHTML=scopes[a].map((s,i)=>'<div><b>'+(i?'Add later':'First release')+'</b>'+s+'</div>').join('')
   if(changed){

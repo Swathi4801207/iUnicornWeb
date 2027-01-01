@@ -23,7 +23,7 @@ body .bActions .outline:hover{background:#e7f1ff;color:var(--navy)}
 .bSection h2{max-width:26ch}
 .bCards,.bServices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin-top:28px}
 .bCards:has(article:nth-child(9)){grid-template-columns:repeat(3,1fr)}
-.bCards article,.bServices a{display:flex;flex-direction:column;align-items:flex-start;background:white;padding:clamp(18px,2vw,32px);border:1px solid var(--rule);border-radius:16px;transition:transform .2s,border-color .2s}
+.bCards article,.bServices a{display:flex;flex-direction:column;align-items:flex-start;background:white;padding:clamp(18px,2vw,32px);border:1px solid var(--rule);border-radius:16px;transition:opacity .2s,transform .2s}
 .bCards article:hover,.bServices a:hover{border-color:#7d9bbc;transform:translateY(-3px)}
 .bCards small{color:var(--red);font-weight:800;margin-bottom:18px}
 .bCards h3{margin:0;font-size:21px}
