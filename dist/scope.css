@@ -54,3 +54,7 @@
 
 .serviceFaq{padding-block:32px}.serviceFaq summary{cursor:pointer;font-weight:700;padding:14px 0}.serviceFaq details{border-bottom:1px solid #ccdaed}
 @media(prefers-reduced-motion:reduce){html,body,*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scrollLine,.salesBar{display:none!important}}
+
+/* Reserve question space until the deferred estimator renders. */
+#planner #canvas:empty{min-height:440px}
+@media(max-width:600px){#planner #canvas:empty{min-height:570px}}

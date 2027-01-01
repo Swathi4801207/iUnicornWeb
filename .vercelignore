@@ -1,0 +1,12 @@
+/assets/
+/release/
+/tests/
+/supabase/
+/service_pages/
+/*.html
+/dist/founder.jpeg
+/dist/people/cofounder.webp
+/dist/people/business.webp
+/dist/people/engineering.webp
+/dist/people/hari-krishna.webp
+/dist/people/team.webp
