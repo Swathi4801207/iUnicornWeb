@@ -6,3 +6,4 @@ writeFileSync('dist/config.js',`window.enquiryEndpoint=window.careersEndpoint='h
 if(!readFileSync('dist/index.html','utf8').includes('Client work &amp; product concepts'))throw Error('Use the V16 dist directory')
 import './service-layout.mjs'
 
+await import('./check-site.mjs')
