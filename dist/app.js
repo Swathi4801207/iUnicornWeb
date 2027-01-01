@@ -67,7 +67,7 @@ if(campaignForm){
  if([...campaignForm.elements.service.options].some(o=>o.value===service))campaignForm.elements.service.value=service
 }
 const endpoint=window.enquiryEndpoint
-all('form:not(#candidate):not(#ideaCall)').forEach(f=>{
+all('form:not(#candidate):not(#ideaCall):not(#scopeForm)').forEach(f=>{
  const status=f.querySelector('.feedback'),send=f.querySelector('.send'),draft=f.querySelector('.draft')
  let last='',id='',busy=false
  f.elements.email.maxLength=254
@@ -285,10 +285,14 @@ if($('.deck')){
   }
  }))
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const timers=[1,2].map(i=>setTimeout(()=>steps[i].click(),2600*i))
-  const stop=()=>timers.forEach(clearTimeout)
-  for(const ev of ['pointerdown','keydown','focusin'])demo.addEventListener(ev,stop,{once:true})
+  let index=0,timer,stopped=false
+  function run(){clearTimeout(timer);if(index<2&&!stopped)timer=setTimeout(()=>{steps[++index].click();run()},2600)}
+  function stop(){stopped=true;clearTimeout(timer)}
+  demo.addEventListener('mouseenter',()=>clearTimeout(timer))
+  demo.addEventListener('mouseleave',run)
+  demo.addEventListener('focusin',stop)
   demo.addEventListener('click',e=>{if(e.isTrusted)stop()})
+  run()
  }
  const tilt=matchMedia('(min-width:881px) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
  demo.addEventListener('pointermove',e=>{
