@@ -72,7 +72,7 @@ form.onsubmit=async e=>{
  if(!data.name.trim()||!/^([^\s@]+@[^\s@]+\.[^\s@]+|\+?\d{7,15})$/.test(data.contact.replace(/[ ()-]/g,''))){status.textContent='Enter a name and a valid email or phone number.';return}
  const record={...lead,...data,action:data.date?'Call request':a[0]===4?'Partner kit':'Estimate'}
  if(form.elements.budget.selectedIndex>=5&&!record.tags.includes("MVP-Hot"))record.tags=[...record.tags,"MVP-Hot"]
- const scope={projectType:record.projectType,currency:record.currency,estimatedRange:record.estimatedRange,timeline:record.timeline,platforms:record.platforms,features:record.features,complexity:record.complexity,readiness:record.readiness,speed:record.speed,tags:record.tags,additional:record.add,request:record.action,preferredTime:record.date?record.date+' '+record.slot+' IST':'',note:record.note}
+ const scope={projectType:record.projectType,currency:record.currency,estimatedRange:record.estimatedRange,timeline:record.timeline,tags:record.tags,budget:record.budget,route:'/software-cost-estimator',platforms:record.platforms,features:record.features,complexity:record.complexity,readiness:record.readiness,speed:record.speed,additional:record.add,request:record.action,preferredTime:record.date?record.date+' '+record.slot+' IST':'',note:record.note}
  const details=JSON.stringify(scope)
  const msg=[record.projectType,record.currency+' '+record.estimatedRange,record.add,record.timeline,record.speed,...record.breakdown,record.stack,record.note,'Indicative only. Final pricing depends on requirements. Terms apply.',scope.preferredTime].filter(Boolean).join('\n')
  if(!data.contact.includes('@')){
