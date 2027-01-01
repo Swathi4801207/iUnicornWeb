@@ -119,6 +119,7 @@
     }
   ],
   "redirects": [
+    {"source": "/index.html", "destination": "/", "permanent": true},
     {
       "source": "/white-label-development.html",
       "destination": "/white-label-development",
